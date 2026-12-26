@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navaja &amp; Estilo — Barbería &amp; Gestión</title>
+    <style>
+        /* Estilos base autocontenidos para que siempre se vea armado */
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body {
+            margin: 0;
+            padding: 0;
+            max-width: 100%;
+            overflow-x: hidden;
+            background: #09090b;
+            color: #f4f4f5;
+            font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+            line-height: 1.5;
+        }
+        a { color: #fbbf24; text-decoration: none; }
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(9, 9, 11, 0.94);
+            border-bottom: 1px solid #27272a;
+            backdrop-filter: blur(8px);
+        }
+        .wrap {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 0;
+            flex-wrap: wrap;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .brand-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #09090b;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+        .brand-title { font-weight: 800; font-size: 17px; line-height: 1.1; }
+        .brand-sub { font-size: 12px; color: #a1a1aa; }
+        .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid #27272a;
+            background: #18181b;
+            color: #d4d4d8;
+        }
+        .pill.ok { border-color: rgba(16, 185, 129, 0.4); color: #34d399; background: rgba(16, 185, 129, 0.1); }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 9px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            border: 1px solid #3f3f46;
+            background: #27272a;
+            color: #f4f4f5;
+            cursor: pointer;
+        }
+        .btn:hover { border-color: #f59e0b; }
+        .btn-gold {
+            background: linear-gradient(135deg, #fbbf24, #d97706);
+            color: #09090b;
+            border: none;
+            font-weight: 700;
+        }
+        .btn-emerald { background: #059669; border-color: #10b981; color: #fff; }
+        .btn-danger { background: #991b1b; border-color: #ef4444; color: #fff; }
+        .btn-sm { padding: 6px 10px; font-size: 12px; }
+        .hero {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid #27272a;
+            margin: 20px 0;
+            min-height: 340px;
+            display: flex;
+            align-items: flex-end;
+            background: #18181b;
+        }
+        .hero img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.42;
+        }
+        .hero-overlay {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            padding: 28px;
+            background: linear-gradient(180deg, transparent 0%, rgba(9,9,11,0.92) 70%, #09090b 100%);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+        .hero h1 { margin: 8px 0; font-size: clamp(28px, 5vw, 46px); line-height: 1.08; }
+        .hero p { margin: 0; color: #d4d4d8; max-width: 620px; }
+        .promo-box {
+            background: rgba(24, 24, 27, 0.92);
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            border-radius: 16px;
+            padding: 14px 18px;
+            min-width: 220px;
+        }
+        .section { padding: 20px 0; }
+        .section-title { font-size: 22px; font-weight: 800; margin: 0 0 4px; }
+        .section-sub { color: #a1a1aa; font-size: 14px; margin: 0 0 16px; }
+        .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+        .grid-2 { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+        .card {
+            background: #18181b;
+            border: 1px solid #27272a;
+            border-radius: 16px;
+            padding: 16px;
+        }
+        .price { color: #fbbf24; font-weight: 800; font-size: 18px; }
+        .muted { color: #a1a1aa; font-size: 13px; }
+        .barber-photo {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            background: #27272a;
+        }
+        label { display: block; font-size: 12px; color: #d4d4d8; margin-bottom: 4px; font-weight: 600; }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid #3f3f46;
+            background: #09090b;
+            color: #f4f4f5;
+            font-size: 14px;
+        }
+        .field { margin-bottom: 12px; }
+        .slots { display: flex; flex-wrap: wrap; gap: 8px; }
+        .slot {
+            padding: 7px 11px;
+            border-radius: 9px;
+            border: 1px solid #3f3f46;
+            background: #09090b;
+            color: #f4f4f5;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .slot.active { background: #f59e0b; color: #09090b; border-color: #f59e0b; font-weight: 700; }
+        .slot.busy { opacity: 0.35; cursor: not-allowed; text-decoration: line-through; }
+        .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 16px; }
+        .tab {
+            padding: 9px 14px;
+            border-radius: 10px;
+            border: 1px solid #27272a;
+            background: #18181b;
+            color: #a1a1aa;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        .tab.active { background: #f59e0b; color: #09090b; border-color: #f59e0b; }
+        .kpi { font-size: 24px; font-weight: 800; margin-top: 4px; }
+        .emerald { color: #34d399; }
+        .rose { color: #fb7185; }
+        .gold { color: #fbbf24; }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        th, td { padding: 10px 8px; border-bottom: 1px solid #27272a; text-align: left; }
+        th { color: #a1a1aa; font-size: 12px; }
+        .days-row { display: flex; flex-wrap: wrap; gap: 8px; }
+        .day-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            border: 1px solid #3f3f46;
+            background: #09090b;
+            font-size: 12px;
+        }
+        .day-chip input { width: auto; margin: 0; }
+        .toast {
+            position: fixed;
+            bottom: 18px;
+            right: 18px;
+            z-index: 60;
+            background: #18181b;
+            border: 1px solid #f59e0b;
+            color: #fef3c7;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: rgba(0,0,0,0.75);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .hidden { display: none !important; }
+        footer {
+            border-top: 1px solid #27272a;
+            margin-top: 36px;
+            padding: 24px 0;
+            color: #a1a1aa;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="wrap header-inner">
+            <div class="brand">
+                <div class="brand-badge">N&amp;E</div>
+                <div>
+                    <div class="brand-title" id="brandName">Navaja &amp; Estilo</div>
+                    <div class="brand-sub" id="brandSub">Barbería &amp; Gestión</div>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <span class="pill" id="liveClockPill">--</span>
+                <span class="pill ok" id="syncPill">● Sincronizado</span>
+                <span class="pill" id="lastSyncText" style="display:none;"></span>
+                <button class="btn btn-sm" id="btnViewClient" onclick="switchMode('client')">Web Clientes</button>
+                <button class="btn btn-gold btn-sm" id="btnViewOwner" onclick="requestOwnerAccess()">Panel Dueño</button>
+                <button class="btn btn-sm hidden" id="btnLockOwner" onclick="lockOwner()">Bloquear</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <!-- VISTA PÚBLICA (CLIENTES) -->
+        <section id="clientView">
+            <div class="hero">
+                <img id="heroImg" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1400&q=80" alt="Portada barbería" onerror="this.src='https://placehold.co/1200x420/18181b/fbbf24?text=Barberia'">
+                <div class="hero-overlay">
+                    <div>
+                        <div class="pill" id="heroHours">Lun a Sáb · 09:00 a 20:00</div>
+                        <h1 id="heroTitle">Cortes precisos, estilo clásico y moderno.</h1>
+                        <p id="heroDesc">Reservá tu turno online en segundos o visitanos en el local.</p>
+                    </div>
+                    <div class="promo-box">
+                        <div class="muted">PROMO DESTACADA</div>
+                        <div style="font-weight:800;font-size:17px;" id="promoTitle">Corte + Barba</div>
+                        <div class="price" id="promoPrice">$14.000</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">Servicios</h2>
+                <p class="section-sub">Elegí tu servicio y reservá sin esperas.</p>
+                <div class="grid" id="servicesGrid"></div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">Nuestro Equipo</h2>
+                <p class="section-sub">Profesionales especializados en fade, barba y color.</p>
+                <div class="grid" id="barbersGrid"></div>
+            </div>
+
+            <div class="section">
+                <div class="grid-2">
+                    <div class="card">
+                        <h2 class="section-title">Reservar Turno</h2>
+                        <p class="section-sub">Solo se muestran los días y horarios habilitados y libres.</p>
+                        <form id="bookingForm" onsubmit="submitBooking(event)">
+                            <div class="field">
+                                <label>Nombre y apellido</label>
+                                <input type="text" id="bookName" required placeholder="Ej: Lucas Gómez">
+                            </div>
+                            <div class="field">
+                                <label>Teléfono / WhatsApp</label>
+                                <input type="text" id="bookPhone" required placeholder="Ej: 11 5555-1234">
+                            </div>
+                            <div class="grid-2">
+                                <div class="field">
+                                    <label>Servicio</label>
+                                    <select id="bookService" onchange="renderTimeSlots()"></select>
+                                </div>
+                                <div class="field">
+                                    <label>Barbero</label>
+                                    <select id="bookBarber" onchange="renderTimeSlots()"></select>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <label>Fecha</label>
+                                <input type="date" id="bookDate" required onchange="renderTimeSlots()">
+                                <div class="muted" id="dayStatusHint" style="margin-top:4px;"></div>
+                            </div>
+                            <div class="field">
+                                <label>Horarios disponibles</label>
+                                <div class="slots" id="timeSlots"></div>
+                            </div>
+                            <button type="submit" class="btn btn-gold" style="width:100%;">Confirmar Reserva</button>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <h2 class="section-title">Ubicación y Contacto</h2>
+                        <p class="muted" id="contactAddress">Av. Principal 1234</p>
+                        <p class="muted" id="contactPhone">WhatsApp: +54 9 11 0000-0000</p>
+                        <p class="muted" id="contactInsta">Instagram: @navajaestilo</p>
+                        <div style="margin-top:16px;padding:14px;border-radius:12px;background:#09090b;border:1px solid #27272a;">
+                            <div style="font-weight:700;margin-bottom:4px;">Tip de puntualidad</div>
+                            <div class="muted">Te recomendamos llegar 5 minutos antes de tu turno.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PANEL DEL DUEÑO -->
+        <section id="ownerView" class="hidden">
+            <div class="tabs" id="ownerTabs">
+                <button class="tab active" data-tab="summary" onclick="setOwnerTab('summary')">Resumen</button>
+                <button class="tab" data-tab="sales" onclick="setOwnerTab('sales')">Ventas / Caja</button>
+                <button class="tab" data-tab="clients" onclick="setOwnerTab('clients')">Clientes</button>
+                <button class="tab" data-tab="appointments" onclick="setOwnerTab('appointments')">Turnos</button>
+                <button class="tab" data-tab="stock" onclick="setOwnerTab('stock')">Stock &amp; Compras</button>
+                <button class="tab" data-tab="config" onclick="setOwnerTab('config')">Configurar Web</button>
+            </div>
+
+            <!-- RESUMEN -->
+            <div id="tab-summary">
+                <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <button class="btn btn-sm btn-gold" id="period-day" onclick="setPeriod('day')">Hoy</button>
+                        <button class="btn btn-sm" id="period-week" onclick="setPeriod('week')">Esta Semana</button>
+                        <button class="btn btn-sm" id="period-month" onclick="setPeriod('month')">Mes Acumulativo</button>
+                    </div>
+                    <button class="btn btn-emerald btn-sm" onclick="closeDailyRegister()">Cierre Diario de Caja</button>
+                </div>
+
+                <div class="grid" style="margin-bottom:16px;">
+                    <div class="card">
+                        <div class="muted">Ingresos</div>
+                        <div class="kpi emerald" id="kpiIncome">$0</div>
+                    </div>
+                    <div class="card">
+                        <div class="muted">Compras / Egresos</div>
+                        <div class="kpi rose" id="kpiExpenses">$0</div>
+                    </div>
+                    <div class="card">
+                        <div class="muted">Ganancia Neta</div>
+                        <div class="kpi gold" id="kpiNet">$0</div>
+                    </div>
+                    <div class="card">
+                        <div class="muted">Turnos Pendientes</div>
+                        <div class="kpi" id="kpiPending">0</div>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="card">
+                        <h3 style="margin:0 0 10px;">Medios de Pago (Período)</h3>
+                        <div id="paymentBreakdown" class="muted">Sin datos</div>
+                    </div>
+                    <div class="card">
+                        <h3 style="margin:0 0 10px;">Historial de Cierres Diarios</h3>
+                        <div class="table-wrap">
+                            <table>
+                                <thead><tr><th>Fecha</th><th>Ingresos</th><th>Compras</th><th>Neto</th></tr></thead>
+                                <tbody id="closuresBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VENTAS / CAJA -->
+            <div id="tab-sales" class="hidden">
+                <div class="grid-2">
+                    <div class="card">
+                        <h3 style="margin:0 0 10px;">Registrar Venta</h3>
+                        <form onsubmit="addSale(event)">
+                            <div class="field">
+                                <label>Cliente</label>
+                                <input type="text" id="saleClient" required placeholder="Nombre del cliente">
+                            </div>
+                            <div class="field">
+                                <label>Concepto</label>
+                                <input type="text" id="saleConcept" required placeholder="Ej: Corte Fade">
+                            </div>
+                            <div class="grid-2">
+                                <div class="field">
+                                    <label>Monto ($)</label>
+                                    <input type="number" id="saleAmount" min="0" step="1" required>
+                                </div>
+                                <div class="field">
+                                    <label>Medio de pago</label>
+                                    <select id="saleMethod">
+                                        <option value="Efectivo">Efectivo</option>
+                                        <option value="Mercado Pago">Mercado Pago</option>
+                                        <option value="Tarjeta">Tarjeta</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button class="btn btn-gold" type="submit">Guardar Venta</button>
+                        </form>
+                    </div>
+                    <div class="card">
+                        <h3 style="margin:0 0 10px;">Ventas Registradas</h3>
+                        <div class="table-wrap">
+                            <table>
+                                <thead><tr><th>Fecha</th><th>Cliente</th><th>Concepto</th><th>Monto</th><th></th></tr></thead>
+                                <tbody id="salesBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CLIENTES -->
+            <div id="tab-clients" class="hidden">
+                <div class="card">
+                    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+                        <h3 style="margin:0;">Clientes</h3>
+                        <input type="text" id="clientSearch" style="max-width:260px;" placeholder="Buscar cliente..." oninput="renderClients()">
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>Nombre</th><th>Teléfono</th><th>Visitas</th><th>Total Gastado</th><th>Nota</th></tr></thead>
+                            <tbody id="clientsBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TURNOS -->
+            <div id="tab-appointments" class="hidden">
+                <div class="card">
+                    <h3 style="margin:0 0 10px;">Turnos Reservados</h3>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>Fecha</th><th>Hora</th><th>Cliente</th><th>Servicio</th><th>Barbero</th><th>Estado</th><th>Acciones</th></tr></thead>
+                            <tbody id="appointmentsBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STOCK & COMPRAS -->
+            <div id="tab-stock" class="hidden">
+                <div class="grid-2">
+                    <div class="card">
+                        <h3 style="margin:0 0 10px;">Nuevo Producto</h3>
+                        <form onsubmit="addProduct(event)">
+                            <div class="field">
+                                <label>Producto</label>
+                                <input type="text" id="prodName" required placeholder="Ej: Cera Mate">
+                            </div>
+                            <div class="grid-2">
+                                <div class="field">
+                                    <label>Stock inicial</label>
+                                    <input type="number" id="prodQty" min="0" value="5" required>
+                                </div>
+                                <div class="field">
+                                    <label>Precio venta ($)</label>
+                                    <input type="number" id="prodPrice" min="0" value="6000" required>
+                                </div>
+                            </div>
+                            <button class="btn btn-gold" type="submit">Agregar Producto</button>
+                        </form>
+                    </div>
+                    <div class="card">
+                        <h3 style="margin:0 0 10px;">Inventario</h3>
+                        <div class="table-wrap">
+                            <table>
+                                <thead><tr><th>Producto</th><th>Stock</th><th>Precio</th><th>Acciones</th></tr></thead>
+                                <tbody id="stockBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONFIGURAR WEB -->
+            <div id="tab-config" class="hidden">
+                <div class="grid-2">
+                    <div class="card">
+                        <h3 style="margin:0 0 10px;">Identidad y Portada</h3>
+                        <div class="field"><label>Nombre</label><input id="cfgName" oninput="syncConfigInputs()"></div>
+                        <div class="field"><label>Subtítulo</label><input id="cfgSub" oninput="syncConfigInputs()"></div>
+                        <div class="field"><label>Título Hero</label><input id="cfgHeroTitle" oninput="syncConfigInputs()"></div>
+                        <div class="field"><label>Foto Portada (URL)</label><input id="cfgHeroImg" oninput="syncConfigInputs()"></div>
+                        <div class="field"><label>Horario cartel</label><input id="cfgHours" oninput="syncConfigInputs()"></div>
+                        <div class="field"><label>Promo título</label><input id="cfgPromoTitle" oninput="syncConfigInputs()"></div>
+                        <div class="field"><label>Promo precio</label><input id="cfgPromoPrice" oninput="syncConfigInputs()"></div>
+                        <div class="field"><label>Dirección</label><input id="cfgAddress" oninput="syncConfigInputs()"></div>
+                        <div class="field"><label>WhatsApp</label><input id="cfgPhone" oninput="syncConfigInputs()"></div>
+                        <div class="field"><label>Instagram</label><input id="cfgInsta" oninput="syncConfigInputs()"></div>
+                        <button class="btn btn-gold" onclick="saveConfig()">Guardar Cambios Web</button>
+                    </div>
+
+                    <div class="card">
+                        <h3 style="margin:0 0 10px;">Disponibilidad de Turnos (Anti-Sobrecarga)</h3>
+                        <div class="field">
+                            <label>Días habilitados</label>
+                            <div class="days-row" id="daysConfig"></div>
+                        </div>
+                        <div class="grid-2">
+                            <div class="field"><label>Apertura</label><input type="time" id="cfgOpen" value="09:00"></div>
+                            <div class="field"><label>Cierre</label><input type="time" id="cfgClose" value="20:00"></div>
+                        </div>
+                        <div class="grid-2">
+                            <div class="field">
+                                <label>Intervalo (min)</label>
+                                <select id="cfgInterval">
+                                    <option value="30">30</option>
+                                    <option value="45">45</option>
+                                    <option value="60">60</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label>Bloqueo de turno</label>
+                                <select id="cfgLockScope">
+                                    <option value="barber">Por barbero</option>
+                                    <option value="shop">Toda la barbería</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <hr style="border:0;border-top:1px solid #27272a;margin:16px 0;">
+                        <h3 style="margin:0 0 10px;">Seguridad y Exportación</h3>
+                        <div class="field">
+                            <label>PIN actual</label>
+                            <input type="password" id="cfgPinCurrent" placeholder="Ingresá tu PIN actual">
+                        </div>
+                        <div class="grid-2">
+                            <div class="field">
+                                <label>Nuevo PIN (mín. 4 caracteres)</label>
+                                <input type="password" id="cfgPin" placeholder="Ej: 4829">
+                            </div>
+                            <div class="field">
+                                <label>Confirmar nuevo PIN</label>
+                                <input type="password" id="cfgPinConfirm" placeholder="Repetí el nuevo PIN">
+                            </div>
+                        </div>
+                        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+                            <button class="btn btn-gold btn-sm" type="button" onclick="changeOwnerPin()">Cambiar Clave</button>
+                        </div>
+                        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                            <button class="btn btn-sm" onclick="downloadPublicOnlyHtml()">Exportar Web Pública (index.html)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-2" style="margin-top:16px;">
+                    <div class="card">
+                        <h3 style="margin:0 0 10px;">Servicios</h3>
+                        <div id="cfgServicesList"></div>
+                        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+                            <input id="newSvcName" placeholder="Nombre servicio" style="flex:1;min-width:140px;">
+                            <input id="newSvcPrice" type="number" placeholder="Precio" style="width:110px;">
+                            <button class="btn btn-gold btn-sm" onclick="addService()">+ Agregar</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3 style="margin:0 0 10px;">Barberos</h3>
+                        <div id="cfgBarbersList"></div>
+                        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+                            <input id="newBarbName" placeholder="Nombre barbero" style="flex:1;min-width:130px;">
+                            <input id="newBarbPhoto" placeholder="URL foto" style="flex:1;min-width:150px;">
+                            <button class="btn btn-gold btn-sm" onclick="addBarber()">+ Agregar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top:16px;">
+                    <h3 style="margin:0 0 10px;">Pestañas Personalizadas</h3>
+                    <div id="cfgCustomTabsList"></div>
+                    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+                        <input id="newTabTitle" placeholder="Título pestaña" style="width:180px;">
+                        <input id="newTabContent" placeholder="Notas o contenido" style="flex:1;min-width:180px;">
+                        <button class="btn btn-gold btn-sm" onclick="addCustomTab()">+ Crear Pestaña</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="customTabPanel" class="card hidden"></div>
+        </section>
+    </main>
+
+    <!-- MODAL PIN -->
+    <div id="pinModal" class="modal-backdrop hidden">
+        <div class="card" style="max-width:360px;width:100%;">
+            <h3 style="margin:0 0 6px;">Acceso Panel Dueño</h3>
+            <p class="muted" style="margin:0 0 12px;">Ingresá tu PIN para continuar.</p>
+            <input type="password" id="pinInput" placeholder="PIN (por defecto 1234)" style="margin-bottom:12px;">
+            <div style="display:flex;gap:8px;justify-content:flex-end;">
+                <button class="btn btn-sm" onclick="closePinModal()">Cancelar</button>
+                <button class="btn btn-gold btn-sm" onclick="verifyPin()">Entrar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <footer>
+        <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+            <span id="footerCopy">Navaja &amp; Estilo</span>
+            <span>Sincronización en memoria/nube lista</span>
+        </div>
+    </footer>
+
+    <script>
+        // Clave de almacenamiento local de respaldo (sin usar alert/confirm)
+        const STORAGE_KEY = 'navaja_estilo_state_v1';
+        const DAY_NAMES = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+
+        const defaultState = {
+            ownerUnlocked: false,
+            ownerTab: 'summary',
+            period: 'day',
+            selectedSlot: '',
+            config: {
+                publicOnlyMode: false,
+                pin: '1234',
+                name: 'Navaja & Estilo',
+                sub: 'Barbería & Gestión',
+                heroTitle: 'Cortes precisos, estilo clásico y moderno.',
+                heroDesc: 'Reservá tu turno online en segundos o visitanos en el local.',
+                heroImg: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1400&q=80',
+                hours: 'Lun a Sáb · 09:00 a 20:00',
+                promoTitle: 'Corte + Barba',
+                promoPrice: '$14.000',
+                address: 'Av. Principal 1234',
+                phone: 'WhatsApp: +54 9 11 0000-0000',
+                insta: 'Instagram: @navajaestilo',
+                days: [1, 2, 3, 4, 5, 6],
+                openTime: '09:00',
+                closeTime: '20:00',
+                interval: 30,
+                lockScope: 'barber',
+                services: [
+                    { id: 's1', name: 'Corte Clásico / Fade', price: 10000 },
+                    { id: 's2', name: 'Perfilado de Barba', price: 6000 },
+                    { id: 's3', name: 'Corte + Barba', price: 14000 }
+                ],
+                barbers: [
+                    { id: 'b1', name: 'Martín', photo: 'https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=600&q=80' },
+                    { id: 'b2', name: 'Diego', photo: 'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=600&q=80' }
+                ],
+                customTabs: []
+            },
+            sales: [
+                { id: 'v1', date: todayStr(), client: 'Carlos Pérez', concept: 'Corte + Barba', amount: 14000, method: 'Efectivo' }
+            ],
+            expenses: [],
+            clients: [
+                { name: 'Carlos Pérez', phone: '11 5555-1234', visits: 1, spent: 14000, note: 'Fade medio' }
+            ],
+            appointments: [],
+            products: [
+                { id: 'p1', name: 'Cera Mate', qty: 6, price: 7500 },
+                { id: 'p2', name: 'Aceite de Barba', qty: 2, price: 8500 }
+            ],
+            closures: [],
+            lastSync: new Date().toLocaleTimeString()
+        };
+
+        let appState = loadState();
+
+        function todayStr() {
+            return new Date().toISOString().slice(0, 10);
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return JSON.parse(JSON.stringify(defaultState));
+                const parsed = JSON.parse(raw);
+                return {
+                    ...JSON.parse(JSON.stringify(defaultState)),
+                    ...parsed,
+                    config: { ...defaultState.config, ...(parsed.config || {}) }
+                };
+            } catch (e) {
+                return JSON.parse(JSON.stringify(defaultState));
+            }
+        }
+
+        function saveState() {
+            appState.lastSync = new Date().toLocaleTimeString();
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {}
+            updateSyncBadge();
+        }
+
+        function updateSyncBadge() {
+            const el = document.getElementById('lastSyncText');
+            if (el) {
+                el.style.display = 'inline-flex';
+                el.textContent = 'Sync ' + appState.lastSync;
+            }
+        }
+
+        function updateLiveClock() {
+            const el = document.getElementById('liveClockPill');
+            if (!el) return;
+            const now = new Date();
+            const dayName = DAY_NAMES[now.getDay()];
+            const dateStr = now.toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+            const timeStr = now.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            el.textContent = `${dayName} ${dateStr} · ${timeStr}`;
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+        }
+
+        function fmtMoney(n) {
+            return '$' + Number(n || 0).toLocaleString('es-AR');
+        }
+
+        function switchMode(mode) {
+            const clientView = document.getElementById('clientView');
+            const ownerView = document.getElementById('ownerView');
+            const lockBtn = document.getElementById('btnLockOwner');
+            if (mode === 'owner') {
+                clientView.classList.add('hidden');
+                ownerView.classList.remove('hidden');
+                lockBtn.classList.remove('hidden');
+                renderOwner();
+            } else {
+                ownerView.classList.add('hidden');
+                clientView.classList.remove('hidden');
+                lockBtn.classList.add('hidden');
+                renderClient();
+            }
+        }
+
+        function requestOwnerAccess() {
+            if (appState.config.publicOnlyMode) return;
+            if (appState.ownerUnlocked) {
+                switchMode('owner');
+                return;
+            }
+            document.getElementById('pinInput').value = '';
+            document.getElementById('pinModal').classList.remove('hidden');
+        }
+
+        function closePinModal() {
+            document.getElementById('pinModal').classList.add('hidden');
+        }
+
+        function verifyPin() {
+            const val = document.getElementById('pinInput').value.trim();
+            if (val === String(appState.config.pin || '1234')) {
+                appState.ownerUnlocked = true;
+                saveState();
+                closePinModal();
+                switchMode('owner');
+                showToast('Panel desbloqueado');
+            } else {
+                showToast('PIN incorrecto');
+            }
+        }
+
+        function lockOwner() {
+            appState.ownerUnlocked = false;
+            saveState();
+            switchMode('client');
+            showToast('Panel bloqueado');
+        }
+
+        function renderClient() {
+            const c = appState.config;
+            document.getElementById('btnViewOwner').classList.toggle('hidden', !!c.publicOnlyMode);
+            document.getElementById('brandName').textContent = c.name;
+            document.getElementById('brandSub').textContent = c.sub;
+            document.getElementById('heroTitle').textContent = c.heroTitle;
+            document.getElementById('heroDesc').textContent = c.heroDesc;
+            document.getElementById('heroImg').src = c.heroImg;
+            document.getElementById('heroHours').textContent = c.hours;
+            document.getElementById('promoTitle').textContent = c.promoTitle;
+            document.getElementById('promoPrice').textContent = c.promoPrice;
+            document.getElementById('contactAddress').textContent = c.address;
+            document.getElementById('contactPhone').textContent = c.phone;
+            document.getElementById('contactInsta').textContent = c.insta;
+            document.getElementById('footerCopy').textContent = c.name + ' · Todos los derechos reservados';
+
+            document.getElementById('servicesGrid').innerHTML = c.services.map(s => `
+                <div class="card">
+                    <div style="font-weight:700;font-size:16px;">${s.name}</div>
+                    <div class="price" style="margin-top:8px;">${fmtMoney(s.price)}</div>
+                </div>
+            `).join('');
+
+            document.getElementById('barbersGrid').innerHTML = c.barbers.map(b => `
+                <div class="card">
+                    <img class="barber-photo" src="${b.photo}" alt="${b.name}" onerror="this.src='https://placehold.co/400x220/27272a/fbbf24?text=Barbero'">
+                    <div style="font-weight:700;font-size:16px;">${b.name}</div>
+                </div>
+            `).join('');
+
+            const svcSel = document.getElementById('bookService');
+            svcSel.innerHTML = c.services.map(s => `<option value="${s.name}">${s.name} (${fmtMoney(s.price)})</option>`).join('');
+
+            const barbSel = document.getElementById('bookBarber');
+            barbSel.innerHTML = c.barbers.map(b => `<option value="${b.name}">${b.name}</option>`).join('');
+
+            const dateInput = document.getElementById('bookDate');
+            if (!dateInput.value) dateInput.value = todayStr();
+            renderTimeSlots();
+        }
+
+        function renderTimeSlots() {
+            const c = appState.config;
+            const dateVal = document.getElementById('bookDate').value || todayStr();
+            const barberVal = document.getElementById('bookBarber').value;
+            const d = new Date(dateVal + 'T12:00:00');
+            const dayIdx = d.getDay();
+            const hint = document.getElementById('dayStatusHint');
+            const slotsEl = document.getElementById('timeSlots');
+
+            if (!c.days.includes(dayIdx)) {
+                hint.textContent = 'Día cerrado. Elegí otro día habilitado.';
+                slotsEl.innerHTML = '';
+                appState.selectedSlot = '';
+                return;
+            }
+            hint.textContent = 'Día habilitado (' + DAY_NAMES[dayIdx] + ')';
+
+            const [oh, om] = (c.openTime || '09:00').split(':').map(Number);
+            const [ch, cm] = (c.closeTime || '20:00').split(':').map(Number);
+            const startMin = oh * 60 + om;
+            const endMin = ch * 60 + cm;
+            const step = Number(c.interval || 30);
+
+            const busySet = new Set(
+                appState.appointments
+                    .filter(a => a.date === dateVal && a.status !== 'Cancelado')
+                    .filter(a => c.lockScope === 'shop' ? true : a.barber === barberVal)
+                    .map(a => a.time)
+            );
+
+            const slots = [];
+            for (let m = startMin; m < endMin; m += step) {
+                const hh = String(Math.floor(m / 60)).padStart(2, '0');
+                const mm = String(m % 60).padStart(2, '0');
+                slots.push(`${hh}:${mm}`);
+            }
+
+            if (!slots.includes(appState.selectedSlot) || busySet.has(appState.selectedSlot)) {
+                appState.selectedSlot = slots.find(s => !busySet.has(s)) || '';
+            }
+
+            slotsEl.innerHTML = slots.map(s => {
+                const busy = busySet.has(s);
+                const active = !busy && s === appState.selectedSlot;
+                return `<button type="button" class="slot ${busy ? 'busy' : ''} ${active ? 'active' : ''}" ${busy ? 'disabled' : ''} onclick="selectSlot('${s}')">${s}</button>`;
+            }).join('');
+        }
+
+        function selectSlot(s) {
+            appState.selectedSlot = s;
+            renderTimeSlots();
+        }
+
+        function submitBooking(e) {
+            e.preventDefault();
+            if (!appState.selectedSlot) {
+                showToast('Elegí un horario disponible');
+                return;
+            }
+            const name = document.getElementById('bookName').value.trim();
+            const phone = document.getElementById('bookPhone').value.trim();
+            const service = document.getElementById('bookService').value;
+            const barber = document.getElementById('bookBarber').value;
+            const date = document.getElementById('bookDate').value;
+
+            appState.appointments.unshift({
+                id: 't_' + Date.now(),
+                date,
+                time: appState.selectedSlot,
+                client: name,
+                phone,
+                service,
+                barber,
+                status: 'Pendiente'
+            });
+
+            upsertClient(name, phone, 0, service);
+            saveState();
+            e.target.reset();
+            document.getElementById('bookDate').value = date;
+            renderTimeSlots();
+            showToast('Reserva confirmada para ' + date + ' a las ' + appState.selectedSlot);
+        }
+
+        function upsertClient(name, phone, addSpent, note) {
+            const existing = appState.clients.find(cl => cl.name.toLowerCase() === name.toLowerCase());
+            if (existing) {
+                if (phone) existing.phone = phone;
+                if (addSpent > 0) {
+                    existing.visits += 1;
+                    existing.spent += addSpent;
+                }
+                if (note) existing.note = note;
+            } else {
+                appState.clients.unshift({
+                    name,
+                    phone: phone || '',
+                    visits: addSpent > 0 ? 1 : 0,
+                    spent: addSpent || 0,
+                    note: note || ''
+                });
+            }
+        }
+
+        function setOwnerTab(tab) {
+            appState.ownerTab = tab;
+            document.querySelectorAll('#ownerTabs .tab').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.tab === tab);
+            });
+            ['summary', 'sales', 'clients', 'appointments', 'stock', 'config'].forEach(t => {
+                document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+            });
+            document.getElementById('customTabPanel').classList.add('hidden');
+            renderOwner();
+        }
+
+        function openCustomTab(idx) {
+            const tab = appState.config.customTabs[idx];
+            if (!tab) return;
+            ['summary', 'sales', 'clients', 'appointments', 'stock', 'config'].forEach(t => {
+                document.getElementById('tab-' + t).classList.add('hidden');
+            });
+            const panel = document.getElementById('customTabPanel');
+            panel.classList.remove('hidden');
+            panel.innerHTML = `<h3 style="margin:0 0 8px;">${tab.title}</h3><p class="muted" style="white-space:pre-line;">${tab.content}</p>`;
+        }
+
+        function setPeriod(p) {
+            appState.period = p;
+            ['day', 'week', 'month'].forEach(k => {
+                document.getElementById('period-' + k).classList.toggle('btn-gold', k === p);
+            });
+            renderSummary();
+        }
+
+        function inPeriod(dateStr) {
+            const now = new Date();
+            const d = new Date(dateStr + 'T12:00:00');
+            if (appState.period === 'day') return dateStr === todayStr();
+            if (appState.period === 'month') return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
+            const diffDays = (now - d) / (1000 * 60 * 60 * 24);
+            return diffDays >= -1 && diffDays <= 7;
+        }
+
+        function renderOwner() {
+            renderCustomTabsBar();
+            renderSummary();
+            renderSales();
+            renderClients();
+            renderAppointments();
+            renderStock();
+            renderConfigForm();
+        }
+
+        function renderCustomTabsBar() {
+            const tabsEl = document.getElementById('ownerTabs');
+            tabsEl.querySelectorAll('.custom-tab-btn').forEach(e => e.remove());
+            appState.config.customTabs.forEach((ct, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'tab custom-tab-btn';
+                btn.textContent = ct.title;
+                btn.onclick = () => openCustomTab(i);
+                tabsEl.appendChild(btn);
+            });
+        }
+
+        function renderSummary() {
+            const sales = appState.sales.filter(s => inPeriod(s.date));
+            const expenses = appState.expenses.filter(e => inPeriod(e.date));
+            const income = sales.reduce((acc, s) => acc + Number(s.amount || 0), 0);
+            const expTotal = expenses.reduce((acc, e) => acc + Number(e.amount || 0), 0);
+            const pending = appState.appointments.filter(a => a.status === 'Pendiente').length;
+
+            document.getElementById('kpiIncome').textContent = fmtMoney(income);
+            document.getElementById('kpiExpenses').textContent = fmtMoney(expTotal);
+            document.getElementById('kpiNet').textContent = fmtMoney(income - expTotal);
+            document.getElementById('kpiPending').textContent = String(pending);
+
+            const byMethod = {};
+            sales.forEach(s => { byMethod[s.method] = (byMethod[s.method] || 0) + Number(s.amount || 0); });
+            const entries = Object.entries(byMethod);
+            document.getElementById('paymentBreakdown').innerHTML = entries.length
+                ? entries.map(([k, v]) => `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #27272a;"><span>${k}</span><strong>${fmtMoney(v)}</strong></div>`).join('')
+                : 'Sin ventas en este período';
+
+            document.getElementById('closuresBody').innerHTML = appState.closures.map(c => `
+                <tr><td>${c.date}</td><td class="emerald">${fmtMoney(c.income)}</td><td class="rose">${fmtMoney(c.expenses)}</td><td class="gold">${fmtMoney(c.net)}</td></tr>
+            `).join('') || '<tr><td colspan="4" class="muted">Sin cierres todavía</td></tr>';
+        }
+
+        function closeDailyRegister() {
+            const t = todayStr();
+            const income = appState.sales.filter(s => s.date === t).reduce((a, b) => a + Number(b.amount || 0), 0);
+            const expenses = appState.expenses.filter(e => e.date === t).reduce((a, b) => a + Number(b.amount || 0), 0);
+            appState.closures.unshift({ date: t, income, expenses, net: income - expenses });
+            saveState();
+            renderSummary();
+            showToast('Cierre diario guardado');
+        }
+
+        function addSale(e) {
+            e.preventDefault();
+            const client = document.getElementById('saleClient').value.trim();
+            const concept = document.getElementById('saleConcept').value.trim();
+            const amount = Number(document.getElementById('saleAmount').value || 0);
+            const method = document.getElementById('saleMethod').value;
+            appState.sales.unshift({ id: 'v_' + Date.now(), date: todayStr(), client, concept, amount, method });
+            upsertClient(client, '', amount, concept);
+            saveState();
+            e.target.reset();
+            renderSummary();
+            renderSales();
+            renderClients();
+            showToast('Venta registrada');
+        }
+
+        function deleteSale(id) {
+            appState.sales = appState.sales.filter(s => s.id !== id);
+            saveState();
+            renderSummary();
+            renderSales();
+        }
+
+        function renderSales() {
+            document.getElementById('salesBody').innerHTML = appState.sales.map(s => `
+                <tr>
+                    <td>${s.date}</td>
+                    <td>${s.client}</td>
+                    <td>${s.concept} (${s.method})</td>
+                    <td class="emerald">${fmtMoney(s.amount)}</td>
+                    <td><button class="btn btn-danger btn-sm" onclick="deleteSale('${s.id}')">X</button></td>
+                </tr>
+            `).join('') || '<tr><td colspan="5" class="muted">Sin ventas</td></tr>';
+        }
+
+        function renderClients() {
+            const q = (document.getElementById('clientSearch').value || '').toLowerCase();
+            const list = appState.clients.filter(c => c.name.toLowerCase().includes(q) || (c.phone || '').toLowerCase().includes(q));
+            document.getElementById('clientsBody').innerHTML = list.map(c => `
+                <tr>
+                    <td><strong>${c.name}</strong></td>
+                    <td>${c.phone || '-'}</td>
+                    <td>${c.visits}</td>
+                    <td class="gold">${fmtMoney(c.spent)}</td>
+                    <td class="muted">${c.note || '-'}</td>
+                </tr>
+            `).join('') || '<tr><td colspan="5" class="muted">Sin clientes</td></tr>';
+        }
+
+        function renderAppointments() {
+            document.getElementById('appointmentsBody').innerHTML = appState.appointments.map(a => `
+                <tr>
+                    <td>${a.date}</td>
+                    <td>${a.time}</td>
+                    <td>${a.client}</td>
+                    <td>${a.service}</td>
+                    <td>${a.barber}</td>
+                    <td>${a.status}</td>
+                    <td style="display:flex;gap:6px;">
+                        <button class="btn btn-emerald btn-sm" onclick="chargeAppointment('${a.id}')">Cobrar</button>
+                        <button class="btn btn-sm" onclick="cancelAppointment('${a.id}')">Cancelar</button>
+                    </td>
+                </tr>
+            `).join('') || '<tr><td colspan="7" class="muted">Sin turnos</td></tr>';
+        }
+
+        function chargeAppointment(id) {
+            const a = appState.appointments.find(x => x.id === id);
+            if (!a) return;
+            const svc = appState.config.services.find(s => s.name === a.service);
+            const amount = svc ? svc.price : 10000;
+            a.status = 'Cobrado';
+            appState.sales.unshift({ id: 'v_' + Date.now(), date: todayStr(), client: a.client, concept: a.service, amount, method: 'Efectivo' });
+            upsertClient(a.client, a.phone, amount, a.service);
+            saveState();
+            renderOwner();
+            showToast('Turno cobrado y sumado a caja');
+        }
+
+        function cancelAppointment(id) {
+            const a = appState.appointments.find(x => x.id === id);
+            if (a) a.status = 'Cancelado';
+            saveState();
+            renderAppointments();
+        }
+
+        function addProduct(e) {
+            e.preventDefault();
+            const name = document.getElementById('prodName').value.trim();
+            const qty = Number(document.getElementById('prodQty').value || 0);
+            const price = Number(document.getElementById('prodPrice').value || 0);
+            appState.products.push({ id: 'p_' + Date.now(), name, qty, price });
+            saveState();
+            e.target.reset();
+            renderStock();
+            showToast('Producto agregado');
+        }
+
+        function sellProduct(id) {
+            const p = appState.products.find(x => x.id === id);
+            if (!p || p.qty <= 0) return showToast('Sin stock');
+            p.qty -= 1;
+            appState.sales.unshift({ id: 'v_' + Date.now(), date: todayStr(), client: 'Mostrador', concept: 'Venta: ' + p.name, amount: p.price, method: 'Efectivo' });
+            saveState();
+            renderSummary();
+            renderSales();
+            renderStock();
+            showToast('Venta de producto registrada');
+        }
+
+        function buyProduct(id) {
+            const p = appState.products.find(x => x.id === id);
+            if (!p) return;
+            p.qty += 1;
+            const cost = Math.round((p.price || 0) * 0.5);
+            appState.expenses.unshift({ id: 'e_' + Date.now(), date: todayStr(), concept: 'Compra: ' + p.name, amount: cost });
+            saveState();
+            renderSummary();
+            renderStock();
+            showToast('Compra sumada al stock');
+        }
+
+        function renderStock() {
+            document.getElementById('stockBody').innerHTML = appState.products.map(p => `
+                <tr>
+                    <td>${p.name}</td>
+                    <td class="${p.qty <= 2 ? 'rose' : 'emerald'}"><strong>${p.qty}</strong></td>
+                    <td>${fmtMoney(p.price)}</td>
+                    <td style="display:flex;gap:6px;">
+                        <button class="btn btn-gold btn-sm" onclick="sellProduct('${p.id}')">-1 Vender</button>
+                        <button class="btn btn-sm" onclick="buyProduct('${p.id}')">+1 Comprar</button>
+                    </td>
+                </tr>
+            `).join('') || '<tr><td colspan="4" class="muted">Sin productos</td></tr>';
+        }
+
+        function renderConfigForm() {
+            const c = appState.config;
+            document.getElementById('cfgName').value = c.name;
+            document.getElementById('cfgSub').value = c.sub;
+            document.getElementById('cfgHeroTitle').value = c.heroTitle;
+            document.getElementById('cfgHeroImg').value = c.heroImg;
+            document.getElementById('cfgHours').value = c.hours;
+            document.getElementById('cfgPromoTitle').value = c.promoTitle;
+            document.getElementById('cfgPromoPrice').value = c.promoPrice;
+            document.getElementById('cfgAddress').value = c.address;
+            document.getElementById('cfgPhone').value = c.phone;
+            document.getElementById('cfgInsta').value = c.insta;
+            document.getElementById('cfgOpen').value = c.openTime;
+            document.getElementById('cfgClose').value = c.closeTime;
+            document.getElementById('cfgInterval').value = String(c.interval);
+            document.getElementById('cfgLockScope').value = c.lockScope;
+            document.getElementById('cfgPinCurrent').value = '';
+            document.getElementById('cfgPin').value = '';
+            document.getElementById('cfgPinConfirm').value = '';
+
+            document.getElementById('daysConfig').innerHTML = DAY_NAMES.map((label, idx) => `
+                <label class="day-chip"><input type="checkbox" ${c.days.includes(idx) ? 'checked' : ''} onchange="toggleDay(${idx})">${label}</label>
+            `).join('');
+
+            document.getElementById('cfgServicesList').innerHTML = c.services.map((s, i) => `
+                <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #27272a;">
+                    <span>${s.name} — ${fmtMoney(s.price)}</span>
+                    <button class="btn btn-danger btn-sm" onclick="removeService(${i})">X</button>
+                </div>
+            `).join('');
+
+            document.getElementById('cfgBarbersList').innerHTML = c.barbers.map((b, i) => `
+                <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #27272a;">
+                    <span>${b.name}</span>
+                    <button class="btn btn-danger btn-sm" onclick="removeBarber(${i})">X</button>
+                </div>
+            `).join('');
+
+            document.getElementById('cfgCustomTabsList').innerHTML = c.customTabs.map((t, i) => `
+                <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #27272a;">
+                    <span>${t.title}</span>
+                    <button class="btn btn-danger btn-sm" onclick="removeCustomTab(${i})">X</button>
+                </div>
+            `).join('');
+        }
+
+        function toggleDay(idx) {
+            const days = appState.config.days;
+            const pos = days.indexOf(idx);
+            if (pos >= 0) days.splice(pos, 1);
+            else days.push(idx);
+            saveState();
+        }
+
+        function syncConfigInputs() {
+            const c = appState.config;
+            c.name = document.getElementById('cfgName').value;
+            c.sub = document.getElementById('cfgSub').value;
+            c.heroTitle = document.getElementById('cfgHeroTitle').value;
+            c.heroImg = document.getElementById('cfgHeroImg').value;
+            c.hours = document.getElementById('cfgHours').value;
+            c.promoTitle = document.getElementById('cfgPromoTitle').value;
+            c.promoPrice = document.getElementById('cfgPromoPrice').value;
+            c.address = document.getElementById('cfgAddress').value;
+            c.phone = document.getElementById('cfgPhone').value;
+            c.insta = document.getElementById('cfgInsta').value;
+        }
+
+        function saveConfig() {
+            syncConfigInputs();
+            const c = appState.config;
+            c.openTime = document.getElementById('cfgOpen').value || '09:00';
+            c.closeTime = document.getElementById('cfgClose').value || '20:00';
+            c.interval = Number(document.getElementById('cfgInterval').value || 30);
+            c.lockScope = document.getElementById('cfgLockScope').value || 'barber';
+            saveState();
+            renderClient();
+            showToast('Configuración guardada');
+        }
+
+        function changeOwnerPin() {
+            const currentPin = document.getElementById('cfgPinCurrent').value.trim();
+            const newPin = document.getElementById('cfgPin').value.trim();
+            const confirmPin = document.getElementById('cfgPinConfirm').value.trim();
+            const savedPin = String(appState.config.pin || '1234');
+
+            if (currentPin !== savedPin) {
+                showToast('El PIN actual no coincide');
+                return;
+            }
+            if (newPin.length < 4) {
+                showToast('El nuevo PIN debe tener al menos 4 caracteres');
+                return;
+            }
+            if (newPin !== confirmPin) {
+                showToast('La confirmación del PIN no coincide');
+                return;
+            }
+
+            appState.config.pin = newPin;
+            saveState();
+            document.getElementById('cfgPinCurrent').value = '';
+            document.getElementById('cfgPin').value = '';
+            document.getElementById('cfgPinConfirm').value = '';
+            showToast('Clave actualizada correctamente');
+        }
+
+        function addService() {
+            const name = document.getElementById('newSvcName').value.trim();
+            const price = Number(document.getElementById('newSvcPrice').value || 0);
+            if (!name) return;
+            appState.config.services.push({ id: 's_' + Date.now(), name, price });
+            document.getElementById('newSvcName').value = '';
+            document.getElementById('newSvcPrice').value = '';
+            saveState();
+            renderConfigForm();
+            renderClient();
+        }
+
+        function removeService(i) {
+            appState.config.services.splice(i, 1);
+            saveState();
+            renderConfigForm();
+            renderClient();
+        }
+
+        function addBarber() {
+            const name = document.getElementById('newBarbName').value.trim();
+            const photo = document.getElementById('newBarbPhoto').value.trim() || 'https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=600&q=80';
+            if (!name) return;
+            appState.config.barbers.push({ id: 'b_' + Date.now(), name, photo });
+            document.getElementById('newBarbName').value = '';
+            document.getElementById('newBarbPhoto').value = '';
+            saveState();
+            renderConfigForm();
+            renderClient();
+        }
+
+        function removeBarber(i) {
+            appState.config.barbers.splice(i, 1);
+            saveState();
+            renderConfigForm();
+            renderClient();
+        }
+
+        function addCustomTab() {
+            const title = document.getElementById('newTabTitle').value.trim();
+            const content = document.getElementById('newTabContent').value.trim();
+            if (!title) return;
+            appState.config.customTabs.push({ title, content });
+            document.getElementById('newTabTitle').value = '';
+            document.getElementById('newTabContent').value = '';
+            saveState();
+            renderCustomTabsBar();
+            renderConfigForm();
+        }
+
+        function removeCustomTab(i) {
+            appState.config.customTabs.splice(i, 1);
+            saveState();
+            renderCustomTabsBar();
+            renderConfigForm();
+        }
+
+        function downloadPublicOnlyHtml() {
+            const clone = JSON.parse(JSON.stringify(appState));
+            clone.ownerUnlocked = false;
+            clone.config.publicOnlyMode = true;
+            const serialized = JSON.stringify(clone).replace(/</g, '\\u003c');
+            const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const patched = html.replace(
+                'let appState = loadState();',
+                `let appState = ${serialized};`
+            );
+            const blob = new Blob([patched], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'index.html';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Web pública (index.html) descargada');
+        }
+
+        // Inicialización
+        updateLiveClock();
+        setInterval(updateLiveClock, 1000);
+        updateSyncBadge();
+        renderClient();
+        if (window.location.search.includes('app=owner') || window.location.hash === '#owner') {
+            requestOwnerAccess();
+        }
+    </script>
+</body>
+</html>
